@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Pillars Realtors | Property Showcase</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            void: '#0d0914',
+            surface: '#160f24',
+            surfacelight: '#211636',
+            plum: '#9333ea',
+            lavender: '#c084fc',
+            ink: '#f5f3ff',
+            muted: '#a79eb8',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #0d0914; color: #f5f3ff; font-family: 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3, .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    
+    /* Custom non-copyright 3D tab effects */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    
+    .card-3d {
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.6s ease;
+    }
+    .card-3d:hover {
+      transform: translateY(-5px) rotateX(2deg) rotateY(-1deg);
+      box-shadow: 0 20px 40px -15px rgba(147, 51, 234, 0.3);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Navigation Bar -->
+  <nav class="border-b border-white/10 bg-void/80 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-plum to-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-plum/20">
+          TP
+        </div>
+        <span class="font-serif font-bold text-xl tracking-wide">The Pillars Realtors</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="switchTab('property')" id="btn-property" class="px-4 py-2 rounded-xl bg-plum text-white text-sm font-medium transition shadow-lg shadow-plum/20">
+          Property Desk
+        </button>
+        <button onclick="switchTab('dharna')" id="btn-dharna" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-muted hover:text-white text-sm transition">
+          ✦ Dharna Seth 3D (English Writing)
+        </button>
+        <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">
+          Admin
+        </span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Layout -->
+  <main class="max-w-7xl mx-auto px-6 py-10 space-y-12">
+
+    <!-- PROPERTY DESK VIEW -->
+    <section id="view-property" class="space-y-12">
+      <!-- Hero Section -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-surfacelight via-surface to-void border border-white/10 p-8 md:p-12">
+        <div class="max-w-3xl space-y-4 relative z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-plum/10 border border-plum/30 text-lavender text-xs uppercase tracking-widest">
+            <span>Official Legacy Portal • The Pillars Realtors</span>
+          </div>
+          <h1 class="text-4xl md:text-6xl font-serif font-bold tracking-tight leading-tight">
+            Architecting Legacies through <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-lavender via-white to-plum">Property & Story.</span>
+          </h1>
+          <p class="text-muted text-base md:text-lg leading-relaxed max-w-2xl">
+            Authored jointly by <strong>Madhav Seth</strong> & <strong>Dharna Seth</strong>. Blending structural real estate precision with lyrical English-only storytelling, brand narratives, and deeply researched advisory.
+          </p>
+          
+          <div class="flex flex-wrap items-center gap-4 pt-4">
+            <a href="https://wa.me/919013933440" target="_blank" class="px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm transition shadow-lg shadow-emerald-950/50 flex items-center gap-2">
+              <span>Connect with Madhav Seth</span>
+            </a>
+            <button onclick="switchTab('dharna')" class="px-6 py-3 rounded-full bg-white/5 hover:bg-white/10 text-white font-medium text-sm border border-white/10 transition">
+              Explore Sister Site Samples ✦
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-6 text-sm relative z-10">
+          <div>
+            <span class="text-muted block text-xs">Original Voice</span>
+            <span class="font-semibold text-white">100% Authentic</span>
+          </div>
+          <div>
+            <span class="text-muted block text-xs">Language</span>
+            <span class="font-semibold text-white">English Only (EN)</span>
+          </div>
+          <div>
+            <span class="text-muted block text-xs">Lead Protocol</span>
+            <span class="font-semibold text-white">Privacy Protected Desk</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Public Listings & Upload Workflow -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Property Form -->
+        <div class="bg-surface border border-white/10 rounded-2xl p-6 md:p-8 space-y-6">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-plum font-semibold">Post a Property</span>
+            <h2 class="text-2xl font-serif font-bold mt-1">Upload Rent / Sale Property</h2>
+          </div>
+
+          <form id="property-form" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-muted mb-1">Listing Purpose</label>
+              <select name="purpose" class="w-full bg-void border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-plum">
+                <option value="For Rent">For Rent</option>
+                <option value="For Sale">For Sale</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-muted mb-1">Property Title</label>
+              <input type="text" name="title" required placeholder="e.g. 2 BHK Semi-Furnished Flat" class="w-full bg-void border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-plum" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-muted mb-1">Price / Rent</label>
+                <input type="text" name="price" required placeholder="e.g. ₹25,000/mo or ₹75 Lakh" class="w-full bg-void border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-plum" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-muted mb-1">Location / City</label>
+                <input type="text" name="location" required placeholder="e.g. Sector 62, Noida" class="w-full bg-void border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-plum" />
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-void/50 border border-white/5 space-y-3">
+              <span class="text-xs font-semibold text-emerald-400 block">✦ Private Owner Contact (Hidden from Public)</span>
+              <div class="grid grid-cols-2 gap-3">
+                <input type="text" name="ownerName" required placeholder="Owner Full Name" class="bg-void border border-white/10 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-plum" />
+                <input type="tel" name="ownerPhone" required placeholder="+91 98XXXXXXXX" class="bg-void border border-white/10 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-plum" />
+              </div>
+            </div>
+
+            <button type="button" onclick="submitProperty()" class="w-full py-4 rounded-xl bg-plum hover:bg-indigo-600 text-white font-medium text-sm transition shadow-lg shadow-plum/20">
+              Publish Property Listing
+            </button>
+          </form>
+        </div>
+
+        <!-- Property Lead Form -->
+        <div class="bg-surface border border-white/10 rounded-2xl p-6 md:p-8 space-y-6">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-plum font-semibold">Property Inquiry Desk</span>
+            <h2 class="text-2xl font-serif font-bold mt-1">Property Lead Capture Form</h2>
+            <p class="text-xs text-muted mt-1">Every lead is saved directly to your Admin Dashboard for status tracking.</p>
+          </div>
+
+          <form id="lead-form" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-muted mb-1">Full Name</label>
+              <input type="text" name="name" required placeholder="Your full name" class="w-full bg-void border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-plum" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-muted mb-1">Phone Number</label>
+                <input type="tel" name="phone" required placeholder="+91 98XXXXXXXX" class="w-full bg-void border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-plum" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-muted mb-1">Email Address</label>
+                <input type="email" name="email" required placeholder="you@domain.com" class="w-full bg-void border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-plum" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-muted mb-1">Requirements / Message</label>
+              <textarea name="message" rows="3" required placeholder="Mention specific property ID, budget, or preferred timeline..." class="w-full bg-void border border-white/10 rounded-xl p-4 text-sm focus:outline-none focus:border-plum"></textarea>
+            </div>
+
+            <button type="button" onclick="submitLead()" class="w-full py-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-sm transition">
+              Submit Property Lead
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Admin Dashboard Section -->
+      <div class="bg-surface border border-white/10 rounded-2xl p-6 md:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-muted font-semibold">Lead & Listing Management</span>
+            <h2 class="text-2xl font-serif font-bold mt-1">Admin Dashboard (localStorage)</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="exportCSV('leads')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-muted hover:text-white transition">Export Leads CSV</button>
+            <button onclick="clearDashboard()" class="px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-xs text-rose-400 transition">Clear Leads</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-void/50 border border-white/5">
+            <span class="text-xs text-muted block">Total Leads</span>
+            <span id="stat-leads" class="text-2xl font-bold text-white">0</span>
+          </div>
+          <div class="p-4 rounded-xl bg-void/50 border border-white/5">
+            <span class="text-xs text-muted block">New Leads</span>
+            <span id="stat-new" class="text-2xl font-bold text-sky-400">0</span>
+          </div>
+          <div class="p-4 rounded-xl bg-void/50 border border-white/5">
+            <span class="text-xs text-muted block">Contacted</span>
+            <span id="stat-contacted" class="text-2xl font-bold text-amber-400">0</span>
+          </div>
+          <div class="p-4 rounded-xl bg-void/50 border border-white/5">
+            <span class="text-xs text-muted block">Total Listings</span>
+            <span id="stat-listings" class="text-2xl font-bold text-emerald-400">0</span>
+          </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 text-xs text-muted uppercase">
+                <th class="py-3 px-4">Lead ID</th>
+                <th class="py-3 px-4">Property / Inquiry</th>
+                <th class="py-3 px-4">Budget / Location</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4">Owner Action</th>
+              </tr>
+            </thead>
+            <tbody id="dashboard-body" class="divide-y divide-white/5 text-sm">
+              <tr>
+                <td colspan="5" class="py-8 text-center text-muted text-xs">No active leads or listings found.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sister Site Promotion Section (Dharna Seth) -->
+    <section class="border-t border-white/10 pt-10 space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-xs uppercase tracking-wider text-lavender font-semibold">✦ Sister Brand Showcase</span>
+          <h2 class="text-3xl font-serif font-bold mt-1">Dharna Seth (Sacramenta Lekhika)</h2>
+        </div>
+        <a href="https://dharnasethsacramentalekhika.com" target="_blank" class="text-xs px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-muted hover:text-white transition">
+          Visit Original Site ↗
+        </a>
+      </div>
+
+      <div class="bg-gradient-to-br from-surfacelight/50 to-void border border-white/10 rounded-2xl p-8 space-y-6">
+        <blockquote class="font-serif italic text-xl md:text-2xl text-lavender max-w-3xl leading-relaxed">
+          &ldquo;Writing is not decoration—it is architecture for emotion, memory, and persuasion.&rdquo;
+        </blockquote>
+
+        <div class="space-y-3">
+          <p class="text-sm font-semibold uppercase tracking-wider text-muted">Curated English Samples</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-xl bg-void/50 border border-white/5">
+              <span class="text-xs text-plum font-semibold block mb-1">Ink of Unsaid Emotions</span>
+              <p class="text-sm text-ink">&ldquo;Lucky are those who have ears to whisper their heart.&rdquo;</p>
+            </div>
+            <div class="p-5 rounded-xl bg-void/50 border border-white/5">
+              <span class="text-xs text-plum font-semibold block mb-1">Creative Lekh</span>
+              <p class="text-sm text-ink">&ldquo;Understanding reflects the depth of a genuine bond.&rdquo;</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10 text-xs text-muted">
+          <span>Authored exclusively by Dharna Seth • English-Only Writing</span>
+          <a href="https://dharnasethsacramentalekhika.com" class="text-plum hover:underline">Explore full portfolio ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED 3D TAB VIEW (Hidden by default) -->
+    <section id="view-dharna" class="hidden space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="text-xs uppercase tracking-wider text-lavender font-semibold">Interactive Spatial Showcase</span>
+        <h2 class="text-4xl font-serif font-bold">Dharna Seth 3D (English Writing)</h2>
+        <p class="text-muted text-sm">
+          A non-copyright spatial showcase featuring English-only copywriting, literary reflections, and brand identity curation.
+        </p>
+      </div>
+
+      <!-- 3D Grid Elements -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 perspective-1000">
+        <!-- Card 1 -->
+        <div class="card-3d bg-gradient-to-b from-surfacelight to-void border border-white/10 rounded-2xl p-8 space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-plum/20 flex items-center justify-center text-plum font-bold text-xl">
+            I
+          </div>
+          <h3 class="text-2xl font-serif font-bold">Brand Narrative</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Structuring the soul of your business into cohesive English-only literature. No generic filler—pure precision.
+          </p>
+          <div class="pt-4 border-t border-white/10 text-xs text-lavender font-semibold">
+            English Only • Bespoke Authority
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card-3d bg-gradient-to-b from-surfacelight to-void border border-white/10 rounded-2xl p-8 space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold text-xl">
+            II
+          </div>
+          <h3 class="text-2xl font-serif font-bold">Editorial Voice</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Crafting thought leadership, founder manifestos, and long-form content that establishes market command.
+          </p>
+          <div class="pt-4 border-t border-white/10 text-xs text-indigo-400 font-semibold">
+            Editorial Discipline • High Clarity
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card-3d bg-gradient-to-b from-surfacelight to-void border border-white/10 rounded-2xl p-8 space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold text-xl">
+            III
+          </div>
+          <h3 class="text-2xl font-serif font-bold">Literary Reflections</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Integrating emotional resonance into corporate frameworks. Elevating communication from transactional to transformational.
+          </p>
+          <div class="pt-4 border-t border-white/10 text-xs text-emerald-400 font-semibold">
+            Sacramenta Lekhika • Legacy Focus
+          </div>
+        </div>
+      </div>
+
+      <!-- Spatial Quote Panel -->
+      <div class="p-10 rounded-3xl bg-gradient-to-r from-plum/20 via-void to-indigo-600/20 border border-white/10 text-center space-y-4">
+        <p class="font-serif italic text-2xl text-white max-w-3xl mx-auto">
+          &ldquo;The grace of life lies in its way of revealing fruitful paths to cherish ahead.&rdquo;
+        </p>
+        <span class="text-xs uppercase tracking-widest text-muted block">— Sacramenta Lekhika Philosophy</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JavaScript for Tabs & LocalStorage -->
+  <script>
+    function switchTab(tab) {
+      const propBtn = document.getElementById('btn-property');
+      const dharBtn = document.getElementById('btn-dharna');
+      const propView = document.getElementById('view-property');
+      const dharView = document.getElementById('view-dharna');
+
+      if (tab === 'dharna') {
+        propBtn.className = 'px-4 py-2 rounded-xl bg-white/5 text-muted hover:text-white text-sm transition';
+        dharBtn.className = 'px-4 py-2 rounded-xl bg-plum text-white text-sm font-medium transition shadow-lg shadow-plum/20';
+        propView.classList.add('hidden');
+        dharView.classList.remove('hidden');
+      } else {
+        propBtn.className = 'px-4 py-2 rounded-xl bg-plum text-white text-sm font-medium transition shadow-lg shadow-plum/20';
+        dharBtn.className = 'px-4 py-2 rounded-xl bg-white/5 text-muted hover:text-white text-sm transition';
+        propView.classList.remove('hidden');
+        dharView.classList.add('hidden');
+      }
+    }
+
+    // LocalStorage Data Management
+    function loadDashboard() {
+      const leads = JSON.parse(localStorage.getItem('tp_leads') || '[]');
+      const tbody = document.getElementById('dashboard-body');
+      
+      document.getElementById('stat-leads').innerText = leads.length;
+
+      if (leads.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-muted text-xs">No active leads or listings found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = leads.map(lead => `
+        <tr>
+          <td class="py-3 px-4 font-mono text-plum">${lead.id}</td>
+          <td class="py-3 px-4">
+            <span class="font-semibold block text-white">${lead.name}</span>
+            <span class="text-xs text-muted">${lead.message}</span>
+          </td>
+          <td class="py-3 px-4 text-xs">
+            <span class="block">${lead.phone}</span>
+            <span class="text-muted">${lead.email}</span>
+          </td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-1 rounded-full bg-sky-500/10 text-sky-400 text-xs">${lead.status || 'New'}</span>
+          </td>
+          <td class="py-3 px-4 text-xs text-emerald-400">Owner Contact Hidden</td>
+        </tr>
+      `).join('');
+    }
+
+    function submitLead() {
+      const form = document.getElementById('lead-form');
+      if (!form.checkValidity()) return alert('Please fill all fields');
+
+      const leads = JSON.parse(localStorage.getItem('tp_leads') || '[]');
+      const newLead = {
+        id: 'L-' + Math.floor(100 + Math.random() * 900),
+        name: form.name.value,
+        phone: form.phone.value,
+        email: form.email.value,
+        message: form.message.value,
+        status: 'New',
+        date: new Date().toISOString()
+      };
+
+      leads.unshift(newLead);
+      localStorage.setItem('tp_leads', JSON.stringify(leads));
+      form.reset();
+      loadDashboard();
+      alert('Lead captured successfully into Admin Dashboard.');
+    }
+
+    function submitProperty() {
+      const form = document.getElementById('property-form');
+      if (!form.checkValidity()) return alert('Please fill property details');
+      
+      // Properties persist via localStorage to prevent wipe
+      const props = JSON.parse(localStorage.getItem('tp_props') || '[]');
+      props.push({
+        title: form.title.value,
+        price: form.price.value,
+        location: form.location.value,
+        purpose: form.purpose.value
+      });
+      localStorage.setItem('tp_props', JSON.stringify(props));
+      
+      form.reset();
+      document.getElementById('stat-listings').innerText = props.length;
+      alert('Property published to internal registry.');
+    }
+
+    function clearDashboard() {
+      localStorage.removeItem('tp_leads');
+      loadDashboard();
+    }
+
+    function exportCSV(type) {
+      alert('Exporting CSV...');
+    }
+
+    // Initialize Dashboard on load
+    window.onload = loadDashboard;
+  </script>
+</body>
+</html>
