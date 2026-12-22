@@ -1,147 +1,109 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Pillars Realtors (Madhav Seth • Kalkaji) &amp; DSacred Lekh &amp; Likhawat | Property Desk &amp; Admin Dashboard</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0914">
+  <title>The Pillars Realtors | Maadhav Seth and Nikhil Seth</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          colors: {
-            void: '#0d0914',
-            surface: '#160f24',
-            surfaceLight: '#211636',
-            plum: '#9333ea',
-            lavender: '#c084fc',
-            gold: '#e5b869',
-            ink: '#f5f3ff',
-            muted: '#a79eb8'
-          }
-        }
-      }
-    };
+    tailwind.config = { theme: { extend: {
+      fontFamily: { serif: ['Cormorant Garamond','Georgia','serif'], sans: ['Plus Jakarta Sans','sans-serif'] },
+      colors: { void:'#0d0914', surface:'#160f24', plum:'#9333ea', lavender:'#c084fc', gold:'#e5b869', ink:'#f5f3ff', muted:'#a79eb8' }
+    }}};
   </script>
   <style>
-    body { background-color: #0d0914; color: #f5f3ff; overflow-x: hidden; }
-    .ambient-orb { position: fixed; border-radius: 9999px; filter: blur(130px); pointer-events: none; z-index: 0; }
-    .glass-card { background: rgba(22, 15, 36, 0.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(192, 132, 252, 0.16); }
-    .glass-card-hover { transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
-    .glass-card-hover:hover { transform: translateY(-4px); border-color: rgba(192, 132, 252, 0.45); box-shadow: 0 20px 44px -15px rgba(147, 51, 234, 0.32); }
-    .gradient-text { background: linear-gradient(135deg, #f5f3ff 0%, #d8b4fe 50%, #9333ea 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .gold-gradient-text { background: linear-gradient(135deg, #fff5d6 0%, #e5b869 55%, #b88732 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-
-    /* 3D Perspective & Tilt Effects */
-    .perspective-stage { perspective: 1200px; }
-    .tilt-3d {
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-    .tilt-3d:hover {
-      box-shadow: 0 26px 55px -18px rgba(147, 51, 234, 0.38), 0 0 0 1px rgba(192, 132, 252, 0.4);
-    }
-    .tilt-depth { transform: translateZ(24px); }
-
-    /* 3D Sliding Admin Tabs */
-    .tab-3d-wrap { position: relative; perspective: 900px; }
-    .tab-3d-btn {
-      transform-style: preserve-3d;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .tab-3d-btn.active-tab {
-      transform: translateY(-2px) rotateX(6deg);
-      box-shadow: 0 10px 24px -8px rgba(147, 51, 234, 0.65);
-    }
-    .panel-3d-enter {
-      animation: panelSlide3D 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes panelSlide3D {
-      0% { opacity: 0; transform: perspective(1000px) rotateX(-6deg) translateY(12px); }
-      100% { opacity: 1; transform: perspective(1000px) rotateX(0deg) translateY(0); }
-    }
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { background:#0d0914; color:#f5f3ff; overflow-x:hidden; }
+    .ambient-orb { position:fixed; border-radius:9999px; filter:blur(125px); pointer-events:none; z-index:0; opacity:.7; }
+    .glass { background:rgba(22,15,36,.72); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border:1px solid rgba(192,132,252,.18); }
+    .gradient-text { background:linear-gradient(120deg,#fff 5%,#d8b4fe 48%,#e5b869 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .gold-text { background:linear-gradient(120deg,#fff3cc,#e5b869,#b88732); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .perspective { perspective:1100px; }
+    [data-tilt] { transform-style:preserve-3d; transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s; will-change:transform; }
+    [data-tilt]:hover { border-color:rgba(216,180,254,.48); box-shadow:0 28px 65px -24px rgba(147,51,234,.55),0 0 35px rgba(147,51,234,.12); }
+    .depth { transform:translateZ(22px); }
+    .shine { position:relative; overflow:hidden; }
+    .shine:after { content:""; position:absolute; inset:-120% auto -120% -45%; width:35%; transform:rotate(22deg); background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent); transition:left .7s; pointer-events:none; }
+    .shine:hover:after { left:130%; }
+    .float { animation:float 6s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+    @media (prefers-reduced-motion:reduce) { *,*:before,*:after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-purple-600 selection:text-white">
-  <div class="ambient-orb w-[460px] h-[460px] bg-purple-700/20 -top-24 -left-24"></div>
-  <div class="ambient-orb w-[500px] h-[500px] bg-fuchsia-800/15 top-[35%] -right-32"></div>
-  <div class="ambient-orb w-[420px] h-[420px] bg-violet-700/15 bottom-10 left-[12%]"></div>
+  <div class="ambient-orb w-96 h-96 bg-purple-700/25 -top-24 -left-20"></div>
+  <div class="ambient-orb w-[30rem] h-[30rem] bg-fuchsia-800/15 top-[38%] -right-40"></div>
+  <div class="ambient-orb w-96 h-96 bg-violet-700/15 bottom-0 left-[10%]"></div>
 
-  <!-- Navigation -->
-  <header class="sticky top-0 z-40 glass-card border-x-0 border-t-0">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-3 shrink-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-purple-800 flex items-center justify-center shadow-lg shadow-purple-900/50 border border-amber-200/40">
-          <span class="font-serif text-xl font-bold text-white tracking-wider">TP</span>
+  <header class="sticky top-0 z-40 glass border-x-0 border-t-0">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 min-h-20 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-300 via-purple-600 to-violet-950 flex items-center justify-center shadow-lg shadow-purple-900/50 border border-amber-200/40 shrink-0">
+          <span class="font-serif text-xl font-bold text-white">TP</span>
         </div>
-        <div>
-          <span class="font-serif text-lg sm:text-xl font-semibold tracking-wide text-white block leading-none">The Pillars Realtors</span>
-          <span class="text-[10px] uppercase tracking-[0.2em] text-amber-200/80 font-medium">Madhav Seth • Kalkaji, South Delhi</span>
+        <div class="min-w-0">
+          <span class="font-serif text-lg sm:text-xl font-semibold tracking-wide text-white block leading-tight">The Pillars Realtors</span>
+          <span class="text-[9px] sm:text-[10px] uppercase tracking-[.13em] text-amber-200/80 font-medium">Maadhav Seth and Nikhil Seth</span>
         </div>
       </a>
-      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-muted">
-        <a href="#kalkaji-desk" class="hover:text-amber-200 transition-colors">Kalkaji Desk</a>
-        <a href="#listings" class="hover:text-purple-300 transition-colors">Browse Properties</a>
-        <a href="#upload-property" class="hover:text-purple-300 transition-colors">List Property</a>
-        <a href="#property-leads" class="hover:text-purple-300 transition-colors">Lead Form</a>
-        <a href="#promo" class="hover:text-purple-300 transition-colors">Lekh &amp; Likhawat</a>
-        <a href="#admin-dashboard" class="px-4 py-2 rounded-full bg-purple-600 hover:bg-purple-500 text-white font-semibold transition-all">Admin Dashboard</a>
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-semibold text-muted">
+        <a href="#kalkaji-desk" class="hover:text-amber-200">About</a>
+        <a href="#listings" class="hover:text-purple-300">Properties</a>
+        <a href="#upload-property" class="hover:text-purple-300">List Property</a>
+        <a href="#property-leads" class="hover:text-purple-300">Contact</a>
+        <a href="#sister-site" class="hover:text-purple-300">Sister Website</a>
+        <a href="#admin-dashboard" class="px-4 py-2.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white">Admin</a>
       </nav>
       <a href="#admin-dashboard" class="lg:hidden px-3.5 py-2 rounded-full bg-purple-600 text-xs font-semibold text-white shrink-0">Admin</a>
     </div>
   </header>
 
   <main id="top" class="relative z-10">
-    <!-- Madhav Seth & Kalkaji Real Estate Showcase -->
-    <section id="kalkaji-desk" class="pt-14 pb-16 sm:pt-20 sm:pb-20 px-5 sm:px-8 perspective-stage">
+    <section id="kalkaji-desk" class="pt-14 pb-16 sm:pt-20 sm:pb-24 px-5 sm:px-8 perspective">
       <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-amber-950/50 border border-amber-400/30 text-xs font-medium text-amber-100">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-amber-950/40 border border-amber-400/25 text-xs font-medium text-amber-100">
             <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span>The Pillars Realtors • Curated Kalkaji &amp; South Delhi Advisory</span>
+            The Pillars Realtors · Kalkaji &amp; South Delhi
           </div>
-          <h1 class="font-serif text-4xl sm:text-6xl font-semibold leading-[1.08] tracking-tight">
-            Trusted Real Estate in <span class="gold-gradient-text italic">Kalkaji &amp; South Delhi.</span>
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[.98] tracking-tight">
+            Find a place<br>to <span class="gold-text italic">belong.</span>
           </h1>
           <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
-            Led by <strong class="text-white font-semibold">Madhav Seth</strong>, The Pillars Realtors connects buyers, tenants, and property owners across Kalkaji, CR Park, Nehru Place, and Greater Kailash—with strict owner privacy and direct WhatsApp admin routing.
+            A considered real-estate desk for buyers, tenants and property owners across Kalkaji and South Delhi. Guided by <strong class="text-white">Maadhav Seth and Nikhil Seth</strong>, with personal assistance and direct admin coordination.
           </p>
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#upload-property" class="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 text-white font-semibold text-sm shadow-lg shadow-purple-900/40 transition-all">Upload Property (Rent/Sale)</a>
-            <button type="button" onclick="openAdminWhatsApp('Hi Madhav Seth (Admin), I would like to inquire about a property in Kalkaji, South Delhi.')" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-950/50 transition-all">
-              WhatsApp Admin Desk ↗
-            </button>
-            <a href="#listings" class="px-6 py-3 rounded-xl glass-card hover:border-purple-400/50 text-purple-100 font-medium text-sm transition-all">Browse Listings</a>
+            <a href="#listings" class="shine px-6 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 text-white font-semibold text-sm shadow-xl shadow-purple-950/50">Explore Properties <span aria-hidden="true">↗</span></a>
+            <a href="#upload-property" class="px-6 py-3.5 rounded-xl glass hover:border-purple-400/50 text-purple-100 font-semibold text-sm">List Your Property</a>
+            <button type="button" onclick="openAdminWhatsApp('Hello, I would like to inquire about a property in Kalkaji or South Delhi.')" class="px-5 py-3.5 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-semibold text-sm">WhatsApp Desk ↗</button>
           </div>
-          <div class="grid grid-cols-3 gap-5 pt-5 border-t border-purple-500/15 max-w-lg">
-            <div><p class="font-serif text-2xl sm:text-3xl font-bold text-white">Kalkaji</p><p class="text-xs text-muted">Primary Focus</p></div>
-            <div><p class="font-serif text-2xl sm:text-3xl font-bold text-amber-200">Private</p><p class="text-xs text-muted">Owner Contacts</p></div>
-            <div><p class="font-serif text-2xl sm:text-3xl font-bold text-emerald-300">Direct</p><p class="text-xs text-muted">WhatsApp Routing</p></div>
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-purple-500/15 max-w-lg">
+            <div><p class="font-serif text-2xl sm:text-3xl font-bold text-white">Kalkaji</p><p class="text-[11px] text-muted">Primary focus</p></div>
+            <div><p class="font-serif text-2xl sm:text-3xl font-bold text-amber-200">Personal</p><p class="text-[11px] text-muted">Guidance</p></div>
+            <div><p class="font-serif text-2xl sm:text-3xl font-bold text-emerald-300">Direct</p><p class="text-[11px] text-muted">Enquiries</p></div>
           </div>
         </div>
         <div class="lg:col-span-5">
-          <div class="glass-card tilt-3d rounded-3xl p-7 space-y-5 shadow-2xl shadow-purple-950/60 border border-amber-300/20" data-tilt>
-            <div class="tilt-depth space-y-4">
-              <div class="flex items-center justify-between border-b border-purple-400/15 pb-3">
-                <span class="text-xs uppercase tracking-[0.2em] text-amber-200 font-semibold">Madhav Seth Desk</span>
-                <span class="font-serif italic text-purple-300 text-sm">Kalkaji • South Delhi</span>
+          <div class="glass rounded-[2rem] p-7 sm:p-8 shadow-2xl shadow-purple-950/60 border border-amber-300/20 float" data-tilt>
+            <div class="depth space-y-5">
+              <div class="flex items-center justify-between border-b border-purple-400/15 pb-4">
+                <span class="text-[10px] uppercase tracking-[.22em] text-amber-200 font-bold">The Pillars · Property Desk</span>
+                <span class="text-purple-300 text-xl">✦</span>
               </div>
-              <ul class="space-y-3 text-sm text-muted">
-                <li class="flex gap-2.5"><span class="text-amber-300">✦</span><span><strong class="text-white">Builder Floors &amp; Flats:</strong> Verified 2/3/4 BHK sales &amp; rentals in Kalkaji blocks A–H &amp; Govindpuri Extension.</span></li>
-                <li class="flex gap-2.5"><span class="text-amber-300">✦</span><span><strong class="text-white">Commercial Leasing:</strong> Office &amp; retail spaces near Kalkaji Mandir Metro and Nehru Place.</span></li>
-                <li class="flex gap-2.5"><span class="text-amber-300">✦</span><span><strong class="text-white">Admin Privacy Routing:</strong> All public inquiries route directly to the Admin WhatsApp &amp; Lead Dashboard.</span></li>
-              </ul>
-              <div class="pt-3 border-t border-purple-400/15 flex items-center justify-between gap-3">
-                <span class="text-xs text-muted">Direct Desk Routing</span>
-                <button type="button" onclick="openAdminWhatsApp('Hello Madhav Seth, I need assistance with Kalkaji real estate listings.')" class="px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-semibold hover:bg-emerald-500/30 transition-all">Chat on WhatsApp</button>
+              <h2 class="font-serif text-3xl sm:text-4xl leading-tight">A better move begins with the <span class="gradient-text italic">right guidance.</span></h2>
+              <div class="space-y-4 text-sm text-muted">
+                <div class="flex gap-3"><span class="text-amber-300 text-lg">✧</span><p><strong class="text-white">Residential</strong><br>Flats, builder floors and homes for rent or sale.</p></div>
+                <div class="flex gap-3"><span class="text-amber-300 text-lg">✧</span><p><strong class="text-white">Commercial</strong><br>Office and retail spaces around key South Delhi locations.</p></div>
+                <div class="flex gap-3"><span class="text-amber-300 text-lg">✧</span><p><strong class="text-white">Personal assistance</strong><br>Share your requirements and connect with the admin desk.</p></div>
+              </div>
+              <div class="pt-4 border-t border-purple-400/15 flex items-center justify-between gap-3">
+                <span class="text-xs text-muted">Maadhav Seth · Nikhil Seth</span>
+                <a href="#property-leads" class="text-xs font-bold text-amber-200 hover:text-white">Get in touch ↗</a>
               </div>
             </div>
           </div>
@@ -149,663 +111,388 @@
       </div>
     </section>
 
-    <!-- Sister Site: DSacred Lekh & Likhawat Promotion Section -->
-    <section id="promo" class="py-16 px-5 sm:px-8 border-t border-purple-500/10 perspective-stage">
-      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-purple-950/80 border border-purple-500/30 text-xs font-medium text-purple-200">
-            <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
-            <span>Sister Studio • DSacred Lekh &amp; Likhawat</span>
+    <!-- Minimal sister-site link: no pricing or packages -->
+    <section id="sister-site" class="px-5 sm:px-8 py-10 border-y border-purple-500/10">
+      <div class="max-w-6xl mx-auto">
+        <a href="https://dharnasethsacramentalekhika.com" target="_blank" rel="noopener noreferrer" class="group glass shine rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 hover:border-purple-300/50 transition-all" data-tilt>
+          <div class="depth">
+            <p class="text-[10px] uppercase tracking-[.24em] text-purple-300 font-bold mb-2">Our sister website</p>
+            <h2 class="font-serif text-3xl sm:text-4xl text-white">DSacred Lekh &amp; Likhawat</h2>
+            <p class="text-sm text-muted mt-2">Explore the world of words, writing and stories by Dharna Seth.</p>
           </div>
-          <h2 class="font-serif text-3xl sm:text-5xl font-semibold leading-[1.1] tracking-tight">
-            Sacred Craft in Every <span class="gradient-text italic">Syllable &amp; Story.</span>
-          </h2>
-          <p class="text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
-            Authored solely by <strong class="text-white font-semibold">Dharna Seth (Sacramenta Lekhika)</strong>. Blending lyrical Hindi-English storytelling, brand narratives, and deeply researched essays alongside The Pillars Realtors Property Desk.
-          </p>
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#services" class="px-6 py-2.5 rounded-xl border border-purple-500/30 text-purple-200 hover:bg-purple-900/30 font-medium text-sm transition-all">Writing Packages</a>
-            <a href="mailto:contact@dharnasethsacramentalekhika.com" class="px-5 py-2.5 rounded-xl glass-card hover:border-purple-400/50 text-purple-100 font-medium text-sm transition-all">contact@dharnasethsacramentalekhika.com</a>
-          </div>
-        </div>
-        <div class="lg:col-span-5">
-          <div class="glass-card tilt-3d rounded-3xl p-7 space-y-4 shadow-2xl shadow-purple-950/60" data-tilt>
-            <div class="tilt-depth space-y-4">
-              <div class="flex items-center justify-between border-b border-purple-400/15 pb-3">
-                <span class="text-xs uppercase tracking-[0.2em] text-purple-300 font-semibold">Featured Promotion</span>
-                <span class="font-serif italic text-purple-300 text-sm">Sacramenta Lekhika</span>
-              </div>
-              <blockquote class="font-serif text-2xl italic leading-snug text-purple-50">
-                “Writing is not decoration—it is architecture for emotion, memory, and persuasion.”
-              </blockquote>
-              <p class="text-xs text-muted">Starter Desk from ₹4,999 • Signature Voice ₹11,500 • Bespoke Literary ₹18,000.</p>
-            </div>
-          </div>
-        </div>
+          <span class="depth inline-flex items-center justify-center gap-3 rounded-xl px-5 py-3 bg-purple-600/20 border border-purple-400/30 text-purple-100 font-semibold text-sm group-hover:bg-purple-600/35 shrink-0">Visit Website <span class="text-lg">↗</span></span>
+        </a>
       </div>
     </section>
 
-    <!-- Editorial Packages Compact Strip -->
-    <section id="services" class="py-14 px-5 sm:px-8 border-t border-purple-500/10 perspective-stage">
+    <section id="listings" class="py-16 px-5 sm:px-8">
       <div class="max-w-6xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <span class="text-xs uppercase tracking-[0.2em] text-purple-400 font-semibold">DSacred Lekh &amp; Likhawat</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white mt-1">Starter Editorial Packages</h2>
+            <span class="text-[10px] uppercase tracking-[.22em] text-purple-400 font-bold">Kalkaji · South Delhi · NCR</span>
+            <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-white mt-1">Featured properties</h2>
+            <p class="text-sm text-muted mt-2 max-w-2xl">Explore available listings. Owner contact details are not displayed publicly; use the enquiry options to connect with the admin desk.</p>
           </div>
-        </div>
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="glass-card tilt-3d rounded-2xl p-6 flex flex-col justify-between" data-tilt>
-            <div class="tilt-depth">
-              <span class="text-xs uppercase tracking-wider text-purple-300 font-semibold">Starter Desk</span>
-              <h3 class="font-serif text-2xl text-white mt-1">Editorial &amp; Blog Suite</h3>
-              <p class="font-serif text-3xl font-bold text-white mt-3">₹4,999 <span class="text-xs font-sans font-normal text-muted">/ package</span></p>
-              <p class="text-xs text-muted mt-3">2 long-form articles, research, SEO structure, 2 revision rounds, 4-day delivery.</p>
-            </div>
-          </div>
-          <div class="tilt-3d rounded-2xl p-6 bg-gradient-to-b from-purple-900/50 to-surface border border-purple-400/60 flex flex-col justify-between" data-tilt>
-            <div class="tilt-depth">
-              <span class="text-xs uppercase tracking-wider text-purple-200 font-semibold">Most Requested • Signature Voice</span>
-              <h3 class="font-serif text-2xl text-white mt-1">Brand Story &amp; Web Copy</h3>
-              <p class="font-serif text-3xl font-bold text-white mt-3">₹11,500 <span class="text-xs font-sans font-normal text-purple-200/80">/ complete site</span></p>
-              <p class="text-xs text-purple-100/90 mt-3">5-page website narrative, founder manifesto, tone guide, headlines &amp; CTAs, 3 revisions.</p>
-            </div>
-          </div>
-          <div class="glass-card tilt-3d rounded-2xl p-6 flex flex-col justify-between" data-tilt>
-            <div class="tilt-depth">
-              <span class="text-xs uppercase tracking-wider text-purple-300 font-semibold">Bespoke Literary</span>
-              <h3 class="font-serif text-2xl text-white mt-1">Scripts, Poetry &amp; Ghostwriting</h3>
-              <p class="font-serif text-3xl font-bold text-white mt-3">₹18,000 <span class="text-xs font-sans font-normal text-muted">/ retainer</span></p>
-              <p class="text-xs text-muted mt-3">Hindi/English lyrics, video scripts, keynote speeches, NDA &amp; rights transfer.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Public Property Listings (Owner Contact Strictly Hidden) -->
-    <section id="listings" class="py-16 px-5 sm:px-8 border-t border-purple-500/10 perspective-stage">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <span class="text-xs uppercase tracking-[0.2em] text-purple-400 font-semibold">Verified Marketplace • Kalkaji &amp; NCR</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white mt-1">Public Property Listings</h2>
-            <p class="text-sm text-muted mt-1">Owner phone numbers &amp; emails are strictly hidden from public view. Inquire safely via the lead form or direct WhatsApp Admin Desk.</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="setListingFilter('All')" id="filterAll" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white">All</button>
-            <button onclick="setListingFilter('Rent')" id="filterRent" class="px-4 py-1.5 rounded-full text-xs font-semibold glass-card text-muted hover:text-white">Rent</button>
-            <button onclick="setListingFilter('Sale')" id="filterSale" class="px-4 py-1.5 rounded-full text-xs font-semibold glass-card text-muted hover:text-white">Sale</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="setListingFilter('All')" id="filterAll" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-purple-600 text-white">All</button>
+            <button type="button" onclick="setListingFilter('Rent')" id="filterRent" class="filter-btn px-4 py-2 rounded-full text-xs font-bold glass text-muted">Rent</button>
+            <button type="button" onclick="setListingFilter('Sale')" id="filterSale" class="filter-btn px-4 py-2 rounded-full text-xs font-bold glass text-muted">Sale</button>
           </div>
         </div>
         <div id="publicListingsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
-    <!-- Upload Property Form (Rent / Sale with Photos & Location, Hidden Owner Contact) -->
     <section id="upload-property" class="py-16 px-5 sm:px-8 border-t border-purple-500/10">
-      <div class="max-w-4xl mx-auto glass-card rounded-3xl p-6 sm:p-10 shadow-2xl">
+      <div class="max-w-4xl mx-auto glass rounded-3xl p-6 sm:p-10 shadow-2xl shadow-purple-950/30">
         <div class="mb-7">
-          <span class="text-xs uppercase tracking-[0.2em] text-purple-400 font-semibold">Post a Property</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white mt-1">Upload Rent / Sale Property</h2>
-          <p class="text-sm text-muted mt-2">
-            Upload property photos and location details. <strong class="text-purple-200">Privacy Guarantee:</strong> Owner contact details are never shown on the public listing and are visible only inside the Admin Dashboard.
-          </p>
+          <span class="text-[10px] uppercase tracking-[.22em] text-purple-400 font-bold">For property owners</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-white mt-1">List your property</h2>
+          <p class="text-sm text-muted mt-2">Share the property details and up to three photos. Your contact details are intended for the admin view, not the public listing.</p>
         </div>
-
         <form id="propertyListingForm" class="space-y-5">
           <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-medium text-purple-200 mb-1.5">Listing Purpose *</label>
-              <select id="propPurpose" required class="w-full px-4 py-3 rounded-xl bg-void/80 border border-purple-500/25 text-sm text-white focus:outline-none focus:border-purple-400">
-                <option value="Rent">For Rent</option>
-                <option value="Sale">For Sale</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-purple-200 mb-1.5">Property Category *</label>
-              <select id="propCategory" required class="w-full px-4 py-3 rounded-xl bg-void/80 border border-purple-500/25 text-sm text-white focus:outline-none focus:border-purple-400">
-                <option value="Flat / Apartment">Flat / Apartment</option>
-                <option value="Builder Floor">Builder Floor</option>
-                <option value="Independent House / Villa">Independent House / Villa</option>
-                <option value="Commercial / Office Space">Commercial / Office Space</option>
-                <option value="Plot / Land">Plot / Land</option>
-                <option value="PG / Room">PG / Room</option>
-              </select>
-            </div>
+            <div><label class="field-label">Listing purpose *</label><select id="propPurpose" required class="field"><option value="Rent">For Rent</option><option value="Sale">For Sale</option></select></div>
+            <div><label class="field-label">Property category *</label><select id="propCategory" required class="field"><option>Flat / Apartment</option><option>Builder Floor</option><option>Independent House / Villa</option><option>Commercial / Office Space</option><option>Plot / Land</option><option>PG / Room</option></select></div>
           </div>
-
           <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-medium text-purple-200 mb-1.5">Property Title *</label>
-              <input id="propTitle" type="text" required placeholder="e.g. 3 BHK Builder Floor in Kalkaji" class="w-full px-4 py-3 rounded-xl bg-void/80 border border-purple-500/25 text-sm text-white placeholder-muted/50 focus:outline-none focus:border-purple-400" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-purple-200 mb-1.5">Price / Monthly Rent *</label>
-              <input id="propPrice" type="text" required placeholder="e.g. ₹38,000/mo or ₹2.4 Cr" class="w-full px-4 py-3 rounded-xl bg-void/80 border border-purple-500/25 text-sm text-white placeholder-muted/50 focus:outline-none focus:border-purple-400" />
-            </div>
+            <div><label class="field-label">Property title *</label><input id="propTitle" required class="field" placeholder="e.g. 3 BHK Builder Floor in Kalkaji"></div>
+            <div><label class="field-label">Price / monthly rent *</label><input id="propPrice" required class="field" placeholder="e.g. ₹38,000/mo or ₹2.4 Cr"></div>
           </div>
-
           <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-medium text-purple-200 mb-1.5">Location / Area &amp; City *</label>
-              <input id="propLocation" type="text" required placeholder="e.g. Block F, Kalkaji, South Delhi" class="w-full px-4 py-3 rounded-xl bg-void/80 border border-purple-500/25 text-sm text-white placeholder-muted/50 focus:outline-none focus:border-purple-400" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-purple-200 mb-1.5">Google Maps Link (optional)</label>
-              <input id="propMapUrl" type="url" placeholder="https://maps.google.com/..." class="w-full px-4 py-3 rounded-xl bg-void/80 border border-purple-500/25 text-sm text-white placeholder-muted/50 focus:outline-none focus:border-purple-400" />
-            </div>
+            <div><label class="field-label">Location / area and city *</label><input id="propLocation" required class="field" placeholder="e.g. Block F, Kalkaji, South Delhi"></div>
+            <div><label class="field-label">Google Maps link (optional)</label><input id="propMapUrl" type="url" class="field" placeholder="https://maps.google.com/..."></div>
           </div>
-
-          <div>
-            <label class="block text-xs font-medium text-purple-200 mb-1.5">Property Description</label>
-            <textarea id="propDesc" rows="3" placeholder="Bedrooms, area (sq ft), lift/parking, furnishing, nearby Kalkaji Mandir Metro..." class="w-full px-4 py-3 rounded-xl bg-void/80 border border-purple-500/25 text-sm text-white placeholder-muted/50 focus:outline-none focus:border-purple-400"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-xs font-medium text-purple-200 mb-1.5">Upload Property Photos (max 3 images, auto-compressed)</label>
-            <input id="propPhotos" type="file" accept="image/*" multiple class="w-full px-4 py-2.5 rounded-xl bg-void/80 border border-purple-500/25 text-xs text-muted file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-purple-600 file:text-white file:text-xs file:font-semibold" />
-            <div id="photoPreview" class="flex flex-wrap gap-2 mt-3"></div>
-          </div>
-
-          <!-- Private Owner Details Box -->
-          <div class="rounded-2xl p-5 bg-purple-950/40 border border-purple-400/30 space-y-4">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <span class="text-xs font-semibold uppercase tracking-wider text-purple-200">🔒 Private Owner Contact (Hidden from Public)</span>
-              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-200">Admin Only</span>
-            </div>
+          <div><label class="field-label">Property description</label><textarea id="propDesc" rows="3" class="field" placeholder="Bedrooms, area, parking, furnishing and nearby facilities..."></textarea></div>
+          <div><label class="field-label">Property photos (up to 3)</label><input id="propPhotos" type="file" accept="image/*" multiple class="field text-xs"><div id="photoPreview" class="flex flex-wrap gap-2 mt-3"></div></div>
+          <div class="rounded-2xl p-5 bg-purple-950/40 border border-purple-400/25 space-y-4">
+            <div class="flex items-center justify-between gap-2"><span class="text-xs font-bold uppercase tracking-wider text-purple-200">🔒 Owner contact details</span><span class="text-[10px] rounded-full px-2.5 py-1 bg-purple-500/20 text-purple-200">Admin view</span></div>
             <div class="grid sm:grid-cols-3 gap-4">
-              <div>
-                <label class="block text-xs font-medium text-purple-200 mb-1">Owner Name *</label>
-                <input id="ownerName" type="text" required placeholder="Owner full name" class="w-full px-3.5 py-2.5 rounded-xl bg-void/90 border border-purple-500/25 text-sm text-white focus:outline-none focus:border-purple-400" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-purple-200 mb-1">Owner Phone *</label>
-                <input id="ownerPhone" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-void/90 border border-purple-500/25 text-sm text-white focus:outline-none focus:border-purple-400" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-purple-200 mb-1">Owner Email</label>
-                <input id="ownerEmail" type="email" placeholder="owner@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-void/90 border border-purple-500/25 text-sm text-white focus:outline-none focus:border-purple-400" />
-              </div>
+              <div><label class="field-label">Owner name *</label><input id="ownerName" required class="field" placeholder="Full name"></div>
+              <div><label class="field-label">Owner phone *</label><input id="ownerPhone" required type="tel" class="field" placeholder="+91 98XXXXXXXX"></div>
+              <div><label class="field-label">Owner email</label><input id="ownerEmail" type="email" class="field" placeholder="owner@example.com"></div>
             </div>
           </div>
-
-          <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm shadow-lg shadow-purple-900/40 transition-all">
-            Publish Property Listing
-          </button>
-          <p id="listingToast" class="text-xs text-emerald-300 hidden"></p>
+          <button type="submit" class="px-7 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-bold shadow-lg shadow-purple-950/40">Publish property</button>
+          <p id="listingToast" role="status" class="text-xs text-emerald-300 hidden"></p>
         </form>
       </div>
     </section>
 
-    <!-- Lead Capture Form with Direct WhatsApp Admin Routing -->
     <section id="property-leads" class="py-16 px-5 sm:px-8 border-t border-purple-500/10">
-      <div class="max-w-4xl mx-auto glass-card rounded-3xl p-6 sm:p-10 shadow-2xl">
+      <div class="max-w-4xl mx-auto glass rounded-3xl p-6 sm:p-10 shadow-2xl shadow-purple-950/30">
         <div class="mb-7">
-          <span class="text-xs uppercase tracking-[0.2em] text-purple-400 font-semibold">Property Inquiry Desk</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white mt-1">Property Lead Capture Form</h2>
-          <p class="text-sm text-muted mt-1">Every lead is saved instantly to your localStorage Admin Dashboard and can be routed straight to Madhav Seth's WhatsApp Admin Desk.</p>
+          <span class="text-[10px] uppercase tracking-[.22em] text-purple-400 font-bold">Property enquiry desk</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-white mt-1">Tell us what you need</h2>
+          <p class="text-sm text-muted mt-2">Share your requirements and the team can follow up with you.</p>
         </div>
-
         <form id="leadCaptureForm" class="space-y-4">
           <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-medium text-purple-200 mb-1.5">Full Name *</label>
-              <input id="leadName" type="text" required placeholder="Your full name" class="w-full px-4 py-3 rounded-xl bg-void/80 border border-purple-500/25 text-sm text-white focus:outline-none focus:border-purple-400" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-purple-200 mb-1.5">Phone Number *</label>
-              <input id="leadPhone" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full px-4 py-3 rounded-xl bg-void/80 border border-purple-500/25 text-sm text-white focus:outline-none focus:border-purple-400" />
-            </div>
+            <div><label class="field-label">Full name *</label><input id="leadName" required class="field" placeholder="Your full name"></div>
+            <div><label class="field-label">Phone number *</label><input id="leadPhone" required type="tel" class="field" placeholder="+91 98XXXXXXXX"></div>
           </div>
           <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-medium text-purple-200 mb-1.5">Email Address</label>
-              <input id="leadEmail" type="email" placeholder="you@domain.com" class="w-full px-4 py-3 rounded-xl bg-void/80 border border-purple-500/25 text-sm text-white focus:outline-none focus:border-purple-400" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-purple-200 mb-1.5">Property Type *</label>
-              <select id="leadPropertyType" required class="w-full px-4 py-3 rounded-xl bg-void/80 border border-purple-500/25 text-sm text-white focus:outline-none focus:border-purple-400">
-                <option value="Residential Flat / Apartment">Residential Flat / Apartment</option>
-                <option value="Builder Floor (Kalkaji)">Builder Floor (Kalkaji)</option>
-                <option value="Independent House / Villa">Independent House / Villa</option>
-                <option value="Commercial / Office Space">Commercial / Office Space</option>
-                <option value="Plot / Land">Plot / Land</option>
-                <option value="Rental Property">Rental Property</option>
-              </select>
-            </div>
+            <div><label class="field-label">Email address</label><input id="leadEmail" type="email" class="field" placeholder="you@domain.com"></div>
+            <div><label class="field-label">Property type *</label><select id="leadPropertyType" required class="field"><option>Residential Flat / Apartment</option><option>Builder Floor</option><option>Independent House / Villa</option><option>Commercial / Office Space</option><option>Plot / Land</option><option>Rental Property</option></select></div>
           </div>
           <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-medium text-purple-200 mb-1.5">Budget Range *</label>
-              <input id="leadBudget" type="text" required placeholder="e.g. ₹25k–₹45k/mo or ₹1.5Cr–₹3Cr" class="w-full px-4 py-3 rounded-xl bg-void/80 border border-purple-500/25 text-sm text-white focus:outline-none focus:border-purple-400" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-purple-200 mb-1.5">Preferred Location *</label>
-              <input id="leadLocation" type="text" required placeholder="e.g. Kalkaji / CR Park / South Delhi" class="w-full px-4 py-3 rounded-xl bg-void/80 border border-purple-500/25 text-sm text-white focus:outline-none focus:border-purple-400" />
-            </div>
+            <div><label class="field-label">Budget range *</label><input id="leadBudget" required class="field" placeholder="Your approximate budget"></div>
+            <div><label class="field-label">Preferred location *</label><input id="leadLocation" required class="field" placeholder="Kalkaji / CR Park / South Delhi"></div>
           </div>
-          <div>
-            <label class="block text-xs font-medium text-purple-200 mb-1.5">Message / Requirements</label>
-            <textarea id="leadMessage" rows="3" placeholder="Mention property ID if inquiring about a listing, preferred visit time, etc." class="w-full px-4 py-3 rounded-xl bg-void/80 border border-purple-500/25 text-sm text-white focus:outline-none focus:border-purple-400"></textarea>
+          <div><label class="field-label">Message / requirements</label><textarea id="leadMessage" rows="3" class="field" placeholder="Tell us a little more about what you are looking for..."></textarea></div>
+          <div class="flex flex-wrap gap-3">
+            <button type="submit" class="px-7 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-bold">Submit enquiry</button>
+            <button type="button" onclick="routeLeadFormToWhatsApp()" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold">WhatsApp admin ↗</button>
           </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <button type="submit" class="px-8 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm shadow-lg shadow-purple-900/40 transition-all">
-              Submit Property Lead
-            </button>
-            <button type="button" onclick="routeLeadFormToWhatsApp()" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-950/50 transition-all">
-              Send Directly to Admin WhatsApp ↗
-            </button>
-          </div>
-          <p id="leadToast" class="text-xs text-emerald-300 hidden"></p>
+          <p id="leadToast" role="status" class="text-xs text-emerald-300 hidden"></p>
         </form>
       </div>
     </section>
 
-    <!-- Admin Dashboard (localStorage) -->
     <section id="admin-dashboard" class="py-16 px-5 sm:px-8 border-t border-purple-500/10 pb-24">
       <div class="max-w-6xl mx-auto space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <span class="text-xs uppercase tracking-[0.2em] text-purple-400 font-semibold">Lead &amp; Listing Management</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white mt-1">Admin Dashboard (localStorage)</h2>
-            <p class="text-xs text-muted mt-1">Replace <code class="text-amber-200">ADMIN_WHATSAPP_NUMBER</code> in the script with Madhav Seth's live 12-digit WhatsApp number (e.g. <code class="text-amber-200">9198XXXXXXXX</code>).</p>
-          </div>
+          <div><span class="text-[10px] uppercase tracking-[.22em] text-purple-400 font-bold">Private workspace</span><h2 class="font-serif text-4xl sm:text-5xl text-white mt-1">Admin dashboard</h2><p class="text-xs text-muted mt-2">Browser-local lead and listing manager. Replace the WhatsApp placeholder in the script before publishing.</p></div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="exportLeadsCsv()" class="px-4 py-2 rounded-xl glass-card hover:border-purple-400/50 text-xs font-semibold text-purple-100">Export Leads CSV</button>
-            <button onclick="exportListingsCsv()" class="px-4 py-2 rounded-xl glass-card hover:border-purple-400/50 text-xs font-semibold text-purple-100">Export Listings CSV</button>
-            <button onclick="clearAllLeads()" class="px-4 py-2 rounded-xl border border-rose-500/40 text-xs font-semibold text-rose-300 hover:bg-rose-950/50">Clear Leads</button>
+            <button type="button" onclick="exportLeadsCsv()" class="px-4 py-2 rounded-xl glass text-xs font-bold text-purple-100">Export leads CSV</button>
+            <button type="button" onclick="exportListingsCsv()" class="px-4 py-2 rounded-xl glass text-xs font-bold text-purple-100">Export listings CSV</button>
+            <button type="button" onclick="clearAllLeads()" class="px-4 py-2 rounded-xl border border-rose-500/40 text-xs font-bold text-rose-300">Clear leads</button>
           </div>
         </div>
-
-        <!-- KPIs -->
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-          <div class="glass-card rounded-2xl p-4"><p class="text-xs text-muted">Total Leads</p><p id="kpiTotal" class="font-serif text-3xl font-bold text-white mt-1">0</p></div>
-          <div class="glass-card rounded-2xl p-4"><p class="text-xs text-muted">New Leads</p><p id="kpiNew" class="font-serif text-3xl font-bold text-purple-300 mt-1">0</p></div>
-          <div class="glass-card rounded-2xl p-4"><p class="text-xs text-muted">Contacted</p><p id="kpiContacted" class="font-serif text-3xl font-bold text-amber-300 mt-1">0</p></div>
-          <div class="glass-card rounded-2xl p-4"><p class="text-xs text-muted">Qualified / Closed</p><p id="kpiQualified" class="font-serif text-3xl font-bold text-emerald-300 mt-1">0</p></div>
-          <div class="glass-card rounded-2xl p-4 col-span-2 md:col-span-1"><p class="text-xs text-muted">Total Listings</p><p id="kpiListings" class="font-serif text-3xl font-bold text-fuchsia-300 mt-1">0</p></div>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+          <div class="glass rounded-2xl p-4"><p class="text-xs text-muted">Total leads</p><p id="kpiTotal" class="font-serif text-3xl text-white mt-1">0</p></div>
+          <div class="glass rounded-2xl p-4"><p class="text-xs text-muted">New</p><p id="kpiNew" class="font-serif text-3xl text-purple-300 mt-1">0</p></div>
+          <div class="glass rounded-2xl p-4"><p class="text-xs text-muted">Contacted</p><p id="kpiContacted" class="font-serif text-3xl text-amber-300 mt-1">0</p></div>
+          <div class="glass rounded-2xl p-4"><p class="text-xs text-muted">Qualified / closed</p><p id="kpiQualified" class="font-serif text-3xl text-emerald-300 mt-1">0</p></div>
+          <div class="glass rounded-2xl p-4 col-span-2 md:col-span-1"><p class="text-xs text-muted">Listings</p><p id="kpiListings" class="font-serif text-3xl text-fuchsia-300 mt-1">0</p></div>
         </div>
-
-        <!-- 3D Sliding Admin Tabs -->
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex gap-2 tab-3d-wrap">
-            <button onclick="switchAdminTab('leads')" id="tabLeads" class="tab-3d-btn active-tab px-4 py-2 rounded-xl text-xs font-semibold bg-purple-600 text-white">Property Leads</button>
-            <button onclick="switchAdminTab('listings')" id="tabListings" class="tab-3d-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-muted hover:text-white">Uploaded Properties (Private Owner Contacts)</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="switchAdminTab('leads')" id="tabLeads" class="px-4 py-2 rounded-xl text-xs font-bold bg-purple-600 text-white">Property leads</button>
+            <button type="button" onclick="switchAdminTab('listings')" id="tabListings" class="px-4 py-2 rounded-xl text-xs font-bold glass text-muted">Uploaded properties</button>
           </div>
-          <select id="statusFilter" onchange="renderAdminLeads()" class="px-3.5 py-2 rounded-xl bg-void/90 border border-purple-500/25 text-xs text-white">
-            <option value="All">All Statuses</option>
-            <option value="New">New</option>
-            <option value="Contacted">Contacted</option>
-            <option value="Qualified">Qualified</option>
-            <option value="Closed">Closed</option>
-          </select>
+          <select id="statusFilter" onchange="renderAdminLeads()" class="field !w-auto !py-2 text-xs"><option>All</option><option>New</option><option>Contacted</option><option>Qualified</option><option>Closed</option></select>
         </div>
-
-        <!-- Leads Table -->
-        <div id="adminLeadsPanel" class="glass-card rounded-2xl overflow-x-auto panel-3d-enter">
-          <table class="w-full text-left text-xs min-w-[680px]">
-            <thead class="border-b border-purple-500/20 text-purple-200 uppercase tracking-wider">
-              <tr>
-                <th class="p-4">Lead</th>
-                <th class="p-4">Property</th>
-                <th class="p-4">Budget / Location</th>
-                <th class="p-4">Status</th>
-                <th class="p-4">Date</th>
-                <th class="p-4">Action</th>
-              </tr>
-            </thead>
-            <tbody id="adminLeadsBody" class="divide-y divide-purple-500/10"></tbody>
-          </table>
+        <div id="adminLeadsPanel" class="glass rounded-2xl overflow-x-auto">
+          <table class="w-full text-left text-xs min-w-[680px]"><thead class="border-b border-purple-500/20 text-purple-200 uppercase tracking-wider"><tr><th class="p-4">Lead</th><th class="p-4">Property</th><th class="p-4">Budget / location</th><th class="p-4">Status</th><th class="p-4">Date</th><th class="p-4">Action</th></tr></thead><tbody id="adminLeadsBody" class="divide-y divide-purple-500/10"></tbody></table>
         </div>
-
-        <!-- Private Listings Table -->
-        <div id="adminListingsPanel" class="glass-card rounded-2xl overflow-x-auto hidden">
-          <table class="w-full text-left text-xs min-w-[740px]">
-            <thead class="border-b border-purple-500/20 text-purple-200 uppercase tracking-wider">
-              <tr>
-                <th class="p-4">Property</th>
-                <th class="p-4">Type / Price</th>
-                <th class="p-4">Location</th>
-                <th class="p-4">🔒 Private Owner Contact</th>
-                <th class="p-4">Date</th>
-                <th class="p-4">Action</th>
-              </tr>
-            </thead>
-            <tbody id="adminListingsBody" class="divide-y divide-purple-500/10"></tbody>
-          </table>
+        <div id="adminListingsPanel" class="glass rounded-2xl overflow-x-auto hidden">
+          <table class="w-full text-left text-xs min-w-[740px]"><thead class="border-b border-purple-500/20 text-purple-200 uppercase tracking-wider"><tr><th class="p-4">Property</th><th class="p-4">Type / price</th><th class="p-4">Location</th><th class="p-4">🔒 Owner contact</th><th class="p-4">Date</th><th class="p-4">Action</th></tr></thead><tbody id="adminListingsBody" class="divide-y divide-purple-500/10"></tbody></table>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="relative z-10 border-t border-purple-500/15 py-8 px-5 text-center text-xs text-muted">
-    © 2026 The Pillars Realtors (Madhav Seth • Kalkaji, South Delhi) &amp; DSacred Lekh &amp; Likhawat (Dharna Seth • Sacramenta Lekhika). All Rights Reserved.
+    © 2026 The Pillars Realtors · Maadhav Seth and Nikhil Seth · All Rights Reserved.
   </footer>
 
+  <style>
+    .field-label { display:block; font-size:11px; font-weight:600; color:#d8b4fe; margin-bottom:7px; }
+    .field { width:100%; padding:12px 14px; border-radius:12px; background:rgba(13,9,20,.85); border:1px solid rgba(147,51,234,.28); color:#f5f3ff; font-size:13px; outline:none; }
+    .field:focus { border-color:#c084fc; box-shadow:0 0 0 3px rgba(192,132,252,.1); }
+    .field::placeholder { color:#81778f; }
+  </style>
   <script>
-    // Replace with Madhav Seth's live WhatsApp Admin number in international format (no '+' or spaces)
+    // IMPORTANT: Replace with the real WhatsApp number in international format, digits only.
     const ADMIN_WHATSAPP_NUMBER = '91XXXXXXXXXX';
-
     const LEADS_KEY = 'ds_property_leads_v1';
     const LISTINGS_KEY = 'ds_property_listings_v1';
     let listingFilter = 'All';
     let pendingPhotos = [];
 
-    const readJson = (key) => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } };
+    const $ = (id) => document.getElementById(id);
+    const readJson = (key) => { try { const value = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(value) ? value : []; } catch { return []; } };
     const writeJson = (key, data) => localStorage.setItem(key, JSON.stringify(data));
-    const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-
+    const esc = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const safeUrl = (value) => { try { const u = new URL(value); return ['http:','https:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } };
     function buildWhatsAppUrl(phone, message) {
-      const cleanPhone = String(phone || ADMIN_WHATSAPP_NUMBER).replace(/[^\d]/g, '');
-      const target = cleanPhone || ADMIN_WHATSAPP_NUMBER;
-      return 'https://wa.me/' + encodeURIComponent(target) + '?text=' + encodeURIComponent(message);
+      const number = String(phone || ADMIN_WHATSAPP_NUMBER).replace(/\D/g,'');
+      return 'https://wa.me/' + encodeURIComponent(number) + '?text=' + encodeURIComponent(message);
     }
-
     function openAdminWhatsApp(message) {
+      if (ADMIN_WHATSAPP_NUMBER.includes('X')) { alert('Please add the real admin WhatsApp number in the HTML script first.'); return; }
       window.open(buildWhatsAppUrl(ADMIN_WHATSAPP_NUMBER, message), '_blank', 'noopener,noreferrer');
     }
-
     function routeLeadFormToWhatsApp() {
-      const name = document.getElementById('leadName').value.trim() || 'Prospective Client';
-      const phone = document.getElementById('leadPhone').value.trim() || 'N/A';
-      const type = document.getElementById('leadPropertyType').value;
-      const budget = document.getElementById('leadBudget').value.trim() || 'Not specified';
-      const loc = document.getElementById('leadLocation').value.trim() || 'Kalkaji, South Delhi';
-      const msg = document.getElementById('leadMessage').value.trim();
-      const text = [
-        'New Property Inquiry (The Pillars Realtors - Admin Desk)',
-        'Name: ' + name,
-        'Phone: ' + phone,
-        'Type: ' + type,
-        'Budget: ' + budget,
-        'Location: ' + loc,
-        msg ? 'Notes: ' + msg : ''
+      const message = [
+        'New Property Inquiry — The Pillars Realtors',
+        'Name: ' + ($('leadName').value.trim() || 'Not provided'),
+        'Phone: ' + ($('leadPhone').value.trim() || 'Not provided'),
+        'Type: ' + $('leadPropertyType').value,
+        'Budget: ' + ($('leadBudget').value.trim() || 'Not specified'),
+        'Location: ' + ($('leadLocation').value.trim() || 'Not specified'),
+        $('leadMessage').value.trim()
       ].filter(Boolean).join('\n');
-      openAdminWhatsApp(text);
+      openAdminWhatsApp(message);
     }
-
-    // 3D Tilt Pointer Tracking
     function bindTiltCards(root = document) {
-      root.querySelectorAll('[data-tilt]').forEach((card) => {
-        if (card.dataset.tiltBound === '1') return;
+      root.querySelectorAll('[data-tilt]').forEach(card => {
+        if (card.dataset.tiltBound) return;
         card.dataset.tiltBound = '1';
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = 'perspective(1100px) rotateX(' + (-y * 8).toFixed(2) + 'deg) rotateY(' + (x * 8).toFixed(2) + 'deg) translateY(-3px)';
+        card.addEventListener('pointermove', e => {
+          if (e.pointerType === 'touch') return;
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
+          card.style.transform = `perspective(1100px) rotateX(${-y*7}deg) rotateY(${x*7}deg) translateY(-3px)`;
         });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = '';
-        });
+        card.addEventListener('pointerleave', () => { card.style.transform = ''; });
       });
     }
-
     function compressImage(file) {
-      return new Promise((resolve) => {
+      return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = (e) => {
+        reader.onerror = reject;
+        reader.onload = e => {
           const img = new Image();
+          img.onerror = reject;
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            const maxW = 640;
-            const scale = Math.min(1, maxW / img.width);
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
-            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.65));
+            const scale = Math.min(1, 900 / img.width);
+            canvas.width = Math.max(1, Math.round(img.width*scale));
+            canvas.height = Math.max(1, Math.round(img.height*scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img,0,0,canvas.width,canvas.height);
+            resolve(canvas.toDataURL('image/jpeg',.68));
           };
           img.src = e.target.result;
         };
         reader.readAsDataURL(file);
       });
     }
-
-    document.getElementById('propPhotos').addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files).slice(0, 3);
+    $('propPhotos').addEventListener('change', async e => {
+      const files = Array.from(e.target.files).slice(0,3);
       pendingPhotos = [];
-      const preview = document.getElementById('photoPreview');
-      preview.innerHTML = '';
+      $('photoPreview').replaceChildren();
       for (const file of files) {
-        const dataUrl = await compressImage(file);
-        pendingPhotos.push(dataUrl);
-        const img = document.createElement('img');
-        img.src = dataUrl;
-        img.className = 'w-20 h-16 object-cover rounded-lg border border-purple-400/40';
-        preview.appendChild(img);
+        try {
+          const data = await compressImage(file);
+          pendingPhotos.push(data);
+          const img = document.createElement('img');
+          img.src = data; img.alt = 'Property preview';
+          img.className = 'w-20 h-16 object-cover rounded-lg border border-purple-400/40';
+          $('photoPreview').appendChild(img);
+        } catch { alert('One of the selected images could not be processed.'); }
       }
     });
-
-    document.getElementById('propertyListingForm').addEventListener('submit', (e) => {
+    $('propertyListingForm').addEventListener('submit', e => {
       e.preventDefault();
       const listings = readJson(LISTINGS_KEY);
       listings.unshift({
-        id: 'PROP-' + Date.now().toString().slice(-6),
-        purpose: document.getElementById('propPurpose').value,
-        category: document.getElementById('propCategory').value,
-        title: document.getElementById('propTitle').value.trim(),
-        price: document.getElementById('propPrice').value.trim(),
-        location: document.getElementById('propLocation').value.trim(),
-        mapUrl: document.getElementById('propMapUrl').value.trim(),
-        description: document.getElementById('propDesc').value.trim(),
-        photos: pendingPhotos,
-        ownerName: document.getElementById('ownerName').value.trim(),
-        ownerPhone: document.getElementById('ownerPhone').value.trim(),
-        ownerEmail: document.getElementById('ownerEmail').value.trim(),
-        createdAt: new Date().toLocaleDateString('en-IN')
+        id:'PROP-'+Date.now().toString().slice(-6),
+        purpose:$('propPurpose').value, category:$('propCategory').value,
+        title:$('propTitle').value.trim(), price:$('propPrice').value.trim(),
+        location:$('propLocation').value.trim(), mapUrl:safeUrl($('propMapUrl').value.trim()),
+        description:$('propDesc').value.trim(), photos:pendingPhotos,
+        ownerName:$('ownerName').value.trim(), ownerPhone:$('ownerPhone').value.trim(),
+        ownerEmail:$('ownerEmail').value.trim(), createdAt:new Date().toLocaleDateString('en-IN')
       });
-      writeJson(LISTINGS_KEY, listings);
-      e.target.reset();
-      pendingPhotos = [];
-      document.getElementById('photoPreview').innerHTML = '';
-      const toast = document.getElementById('listingToast');
-      toast.textContent = 'Property published! Owner contact is hidden publicly and stored only in Admin Dashboard.';
-      toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 5000);
+      writeJson(LISTINGS_KEY,listings);
+      e.target.reset(); pendingPhotos=[]; $('photoPreview').replaceChildren();
+      showToast('listingToast','Property saved in this browser. Check the admin dashboard.');
       renderAll();
     });
-
-    document.getElementById('leadCaptureForm').addEventListener('submit', (e) => {
+    $('leadCaptureForm').addEventListener('submit', e => {
       e.preventDefault();
       const leads = readJson(LEADS_KEY);
       leads.unshift({
-        id: 'LEAD-' + Date.now().toString().slice(-6),
-        name: document.getElementById('leadName').value.trim(),
-        phone: document.getElementById('leadPhone').value.trim(),
-        email: document.getElementById('leadEmail').value.trim(),
-        propertyType: document.getElementById('leadPropertyType').value,
-        budget: document.getElementById('leadBudget').value.trim(),
-        location: document.getElementById('leadLocation').value.trim(),
-        message: document.getElementById('leadMessage').value.trim(),
-        status: 'New',
-        createdAt: new Date().toLocaleDateString('en-IN')
+        id:'LEAD-'+Date.now().toString().slice(-6), name:$('leadName').value.trim(),
+        phone:$('leadPhone').value.trim(), email:$('leadEmail').value.trim(),
+        propertyType:$('leadPropertyType').value, budget:$('leadBudget').value.trim(),
+        location:$('leadLocation').value.trim(), message:$('leadMessage').value.trim(),
+        status:'New', createdAt:new Date().toLocaleDateString('en-IN')
       });
-      writeJson(LEADS_KEY, leads);
-      e.target.reset();
-      const toast = document.getElementById('leadToast');
-      toast.textContent = 'Lead submitted and saved to Admin Dashboard.';
-      toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 4000);
+      writeJson(LEADS_KEY,leads); e.target.reset();
+      showToast('leadToast','Enquiry saved in this browser.');
       renderAll();
     });
-
-    function setListingFilter(f) {
-      listingFilter = f;
-      ['All','Rent','Sale'].forEach((k) => {
-        const el = document.getElementById('filter' + k);
-        el.className = k === f
-          ? 'px-4 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white'
-          : 'px-4 py-1.5 rounded-full text-xs font-semibold glass-card text-muted hover:text-white';
+    function showToast(id,message) {
+      const el=$(id); el.textContent=message; el.classList.remove('hidden');
+      setTimeout(()=>el.classList.add('hidden'),4500);
+    }
+    function setListingFilter(filter) {
+      listingFilter=filter;
+      ['All','Rent','Sale'].forEach(k=>{
+        const el=$('filter'+k);
+        el.className='filter-btn px-4 py-2 rounded-full text-xs font-bold '+(k===filter?'bg-purple-600 text-white':'glass text-muted hover:text-white');
       });
       renderPublicListings();
     }
-
-    function inquireAboutListing(id, location, category, purpose) {
-      document.getElementById('leadLocation').value = location;
-      document.getElementById('leadMessage').value = 'Inquiry for ' + id + ' (' + purpose + ' - ' + category + ')';
-      document.getElementById('property-leads').scrollIntoView({ behavior: 'smooth' });
+    function inquireAboutListing(id,location,category,purpose) {
+      $('leadLocation').value=location;
+      $('leadMessage').value='Enquiry for '+id+' ('+purpose+' — '+category+').';
+      $('property-leads').scrollIntoView({behavior:'smooth'});
     }
-
     function renderPublicListings() {
-      const grid = document.getElementById('publicListingsGrid');
-      const items = readJson(LISTINGS_KEY).filter((p) => listingFilter === 'All' || p.purpose === listingFilter);
-      if (!items.length) {
-        grid.innerHTML = '<div class="md:col-span-2 lg:col-span-3 glass-card rounded-2xl p-8 text-center text-sm text-muted">No properties uploaded yet. Use the form below to post a Kalkaji / South Delhi Rent or Sale listing.</div>';
+      const grid=$('publicListingsGrid');
+      const items=readJson(LISTINGS_KEY).filter(p=>listingFilter==='All'||p.purpose===listingFilter);
+      if(!items.length) {
+        grid.innerHTML='<div class="md:col-span-2 lg:col-span-3 glass rounded-2xl p-9 text-center text-sm text-muted">No properties have been published yet. Property listings will appear here.</div>';
         return;
       }
-      grid.innerHTML = items.map((p) => {
-        const img = (p.photos && p.photos[0])
-          ? '<img src="' + p.photos[0] + '" alt="' + esc(p.title) + '" class="w-full h-44 object-cover rounded-xl mb-4" />'
-          : '<div class="w-full h-44 rounded-xl mb-4 bg-purple-950/50 border border-purple-500/20 flex items-center justify-center text-xs text-purple-300">No photo uploaded</div>';
-        const mapBtn = p.mapUrl
-          ? '<a href="' + esc(p.mapUrl) + '" target="_blank" rel="noopener" class="text-[11px] text-purple-300 hover:underline">View Map ↗</a>'
-          : '';
-        const waMsg = 'Hi Madhav Seth (Admin), I am interested in ' + p.id + ' (' + p.title + ', ' + p.purpose + ' - ' + p.price + ' at ' + p.location + ').';
-        return '<article class="glass-card tilt-3d rounded-2xl p-5 flex flex-col justify-between" data-tilt>' +
-          '<div class="tilt-depth">' + img +
-          '<div class="flex items-center justify-between gap-2 mb-2">' +
-          '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ' + (p.purpose === 'Rent' ? 'bg-amber-500/20 text-amber-200' : 'bg-emerald-500/20 text-emerald-200') + '">For ' + esc(p.purpose) + '</span>' +
-          '<span class="text-[11px] text-muted">' + esc(p.id) + '</span>' +
-          '</div>' +
-          '<h3 class="font-serif text-2xl font-semibold text-white">' + esc(p.title) + '</h3>' +
-          '<p class="text-sm font-semibold text-purple-300 mt-1">' + esc(p.price) + '</p>' +
-          '<p class="text-xs text-muted mt-1">📍 ' + esc(p.location) + ' ' + mapBtn + '</p>' +
-          '<p class="text-xs text-muted/90 mt-2">' + esc(p.description || p.category) + '</p>' +
-          '</div>' +
-          '<div class="pt-4 mt-4 border-t border-purple-500/15 flex items-center justify-between gap-2">' +
-          '<span class="text-[11px] text-purple-200/80">🔒 Owner hidden</span>' +
-          '<div class="flex items-center gap-1.5">' +
-          '<button type="button" onclick="openAdminWhatsApp(\'' + esc(waMsg) + '\')" class="px-3 py-1.5 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white text-[11px] font-semibold">WhatsApp Admin</button>' +
-          '<button type="button" onclick="inquireAboutListing(\'' + esc(p.id) + '\', \'' + esc(p.location) + '\', \'' + esc(p.category) + '\', \'' + esc(p.purpose) + '\')" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-semibold">Inquire</button>' +
-          '</div>' +
-          '</div>' +
-          '</article>';
+      grid.innerHTML=items.map(p=>{
+        const image=p.photos?.[0] ? `<img src="${p.photos[0]}" alt="${esc(p.title)}" class="w-full h-48 object-cover rounded-xl mb-4">` : '<div class="w-full h-48 rounded-xl mb-4 bg-purple-950/60 border border-purple-500/20 flex items-center justify-center text-xs text-purple-300">Property photo</div>';
+        const map=safeUrl(p.mapUrl);
+        const mapLink=map?`<a href="${esc(map)}" target="_blank" rel="noopener noreferrer" class="text-purple-300 hover:underline">View map ↗</a>`:'';
+        return `<article class="glass rounded-2xl p-5 flex flex-col justify-between" data-tilt>
+          <div class="depth">${image}
+            <div class="flex items-center justify-between gap-2 mb-2"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${p.purpose==='Rent'?'bg-amber-500/15 text-amber-200':'bg-emerald-500/15 text-emerald-200'}">For ${esc(p.purpose)}</span><span class="text-[11px] text-muted">${esc(p.id)}</span></div>
+            <h3 class="font-serif text-2xl font-semibold text-white">${esc(p.title)}</h3>
+            <p class="text-sm font-bold text-purple-300 mt-1">${esc(p.price)}</p>
+            <p class="text-xs text-muted mt-2">📍 ${esc(p.location)} ${mapLink}</p>
+            <p class="text-xs text-muted/90 mt-3">${esc(p.description||p.category)}</p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-purple-500/15 flex items-center justify-between gap-2">
+            <span class="text-[11px] text-purple-200/80">Owner contact private</span>
+            <div class="flex gap-2"><button type="button" data-inquire="${esc(p.id)}" class="px-3 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-bold">Enquire</button><button type="button" data-wa="${esc(p.id)}" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">WhatsApp</button></div>
+          </div></article>`;
       }).join('');
+      grid.querySelectorAll('[data-inquire]').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          const p=items.find(x=>x.id===btn.dataset.inquire);
+          if(p) inquireAboutListing(p.id,p.location,p.category,p.purpose);
+        });
+      });
+      grid.querySelectorAll('[data-wa]').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          const p=items.find(x=>x.id===btn.dataset.wa);
+          if(p) openAdminWhatsApp(`Hello, I am interested in ${p.id} — ${p.title}, ${p.purpose}, ${p.price}, at ${p.location}.`);
+        });
+      });
       bindTiltCards(grid);
     }
-
-    function updateLeadStatus(id, status) {
-      const leads = readJson(LEADS_KEY).map((l) => l.id === id ? { ...l, status } : l);
-      writeJson(LEADS_KEY, leads);
-      renderAll();
+    function updateLeadStatus(id,status) {
+      writeJson(LEADS_KEY,readJson(LEADS_KEY).map(l=>l.id===id?{...l,status}:l)); renderAll();
     }
-
     function deleteLead(id) {
-      writeJson(LEADS_KEY, readJson(LEADS_KEY).filter((l) => l.id !== id));
-      renderAll();
+      if(confirm('Delete this lead?')) { writeJson(LEADS_KEY,readJson(LEADS_KEY).filter(l=>l.id!==id)); renderAll(); }
     }
-
     function deleteListing(id) {
-      writeJson(LISTINGS_KEY, readJson(LISTINGS_KEY).filter((p) => p.id !== id));
-      renderAll();
+      if(confirm('Delete this property listing?')) { writeJson(LISTINGS_KEY,readJson(LISTINGS_KEY).filter(p=>p.id!==id)); renderAll(); }
     }
-
     function clearAllLeads() {
-      if (confirm('Clear all saved property leads?')) {
-        localStorage.removeItem(LEADS_KEY);
-        renderAll();
-      }
+      if(confirm('Clear all saved property leads from this browser?')) { localStorage.removeItem(LEADS_KEY); renderAll(); }
     }
-
     function switchAdminTab(tab) {
-      const isLeads = tab === 'leads';
-      const leadsPanel = document.getElementById('adminLeadsPanel');
-      const listingsPanel = document.getElementById('adminListingsPanel');
-      leadsPanel.classList.toggle('hidden', !isLeads);
-      document.getElementById('statusFilter').classList.toggle('hidden', !isLeads);
-      listingsPanel.classList.toggle('hidden', isLeads);
-
-      const activePanel = isLeads ? leadsPanel : listingsPanel;
-      activePanel.classList.remove('panel-3d-enter');
-      void activePanel.offsetWidth;
-      activePanel.classList.add('panel-3d-enter');
-
-      document.getElementById('tabLeads').className = isLeads
-        ? 'tab-3d-btn active-tab px-4 py-2 rounded-xl text-xs font-semibold bg-purple-600 text-white'
-        : 'tab-3d-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-muted hover:text-white';
-      document.getElementById('tabListings').className = !isLeads
-        ? 'tab-3d-btn active-tab px-4 py-2 rounded-xl text-xs font-semibold bg-purple-600 text-white'
-        : 'tab-3d-btn px-4 py-2 rounded-xl text-xs font-semibold glass-card text-muted hover:text-white';
+      const leads=tab==='leads';
+      $('adminLeadsPanel').classList.toggle('hidden',!leads);
+      $('adminListingsPanel').classList.toggle('hidden',leads);
+      $('statusFilter').classList.toggle('hidden',!leads);
+      $('tabLeads').className='px-4 py-2 rounded-xl text-xs font-bold '+(leads?'bg-purple-600 text-white':'glass text-muted');
+      $('tabListings').className='px-4 py-2 rounded-xl text-xs font-bold '+(!leads?'bg-purple-600 text-white':'glass text-muted');
     }
-
     function renderAdminLeads() {
-      const leads = readJson(LEADS_KEY);
-      const filter = document.getElementById('statusFilter').value;
-      const shown = leads.filter((l) => filter === 'All' || l.status === filter);
-      const body = document.getElementById('adminLeadsBody');
-      if (!shown.length) {
-        body.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-muted">No leads found yet.</td></tr>';
-        return;
-      }
-      body.innerHTML = shown.map((l) => {
-        const waLeadUrl = buildWhatsAppUrl(l.phone, 'Hello ' + l.name + ', following up from The Pillars Realtors (Madhav Seth, Kalkaji) regarding your inquiry (' + l.propertyType + ' in ' + l.location + ').');
-        return '<tr>' +
-          '<td class="p-4"><p class="font-semibold text-white">' + esc(l.name) + '</p><p class="text-muted">' + esc(l.phone) + (l.email ? ' • ' + esc(l.email) : '') + '</p></td>' +
-          '<td class="p-4 text-purple-100">' + esc(l.propertyType) + (l.message ? '<p class="text-muted mt-0.5">' + esc(l.message) + '</p>' : '') + '</td>' +
-          '<td class="p-4"><p class="text-white">' + esc(l.budget) + '</p><p class="text-muted">' + esc(l.location) + '</p></td>' +
-          '<td class="p-4"><select onchange="updateLeadStatus(\'' + esc(l.id) + '\', this.value)" class="px-2.5 py-1.5 rounded-lg bg-void border border-purple-500/30 text-white text-xs">' +
-          ['New','Contacted','Qualified','Closed'].map((s) => '<option value="' + s + '"' + (l.status === s ? ' selected' : '') + '>' + s + '</option>').join('') +
-          '</select></td>' +
-          '<td class="p-4 text-muted">' + esc(l.createdAt) + '</td>' +
-          '<td class="p-4 space-y-1"><a href="' + esc(waLeadUrl) + '" target="_blank" rel="noopener" class="block text-emerald-300 hover:underline">WhatsApp ↗</a><button onclick="deleteLead(\'' + esc(l.id) + '\')" class="text-rose-300 hover:underline">Delete</button></td>' +
-          '</tr>';
-      }).join('');
+      const filter=$('statusFilter').value;
+      const leads=readJson(LEADS_KEY).filter(l=>filter==='All'||l.status===filter);
+      $('adminLeadsBody').innerHTML=leads.length?leads.map(l=>{
+        const wa=buildWhatsAppUrl(l.phone,`Hello ${l.name}, following up from The Pillars Realtors regarding your enquiry.`);
+        return `<tr>
+          <td class="p-4"><strong class="text-white">${esc(l.name)}</strong><p class="text-muted mt-1">${esc(l.phone)}${l.email?' · '+esc(l.email):''}</p></td>
+          <td class="p-4 text-purple-100">${esc(l.propertyType)}${l.message?`<p class="text-muted mt-1">${esc(l.message)}</p>`:''}</td>
+          <td class="p-4"><p class="text-white">${esc(l.budget)}</p><p class="text-muted mt-1">${esc(l.location)}</p></td>
+          <td class="p-4"><select aria-label="Lead status" onchange="updateLeadStatus('${esc(l.id)}',this.value)" class="field !w-auto !py-1.5"><option ${l.status==='New'?'selected':''}>New</option><option ${l.status==='Contacted'?'selected':''}>Contacted</option><option ${l.status==='Qualified'?'selected':''}>Qualified</option><option ${l.status==='Closed'?'selected':''}>Closed</option></select></td>
+          <td class="p-4 text-muted">${esc(l.createdAt)}</td>
+          <td class="p-4 space-y-2"><a href="${esc(wa)}" target="_blank" rel="noopener noreferrer" class="block text-emerald-300 hover:underline">WhatsApp ↗</a><button type="button" onclick="deleteLead('${esc(l.id)}')" class="text-rose-300 hover:underline">Delete</button></td>
+        </tr>`;
+      }).join(''):'<tr><td colspan="6" class="p-6 text-center text-muted">No leads found.</td></tr>';
     }
-
     function renderAdminListings() {
-      const listings = readJson(LISTINGS_KEY);
-      const body = document.getElementById('adminListingsBody');
-      if (!listings.length) {
-        body.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-muted">No uploaded properties yet.</td></tr>';
-        return;
-      }
-      body.innerHTML = listings.map((p) => {
-        const waOwnerUrl = buildWhatsAppUrl(p.ownerPhone, 'Hello ' + p.ownerName + ', contacting you from The Pillars Realtors Admin Desk regarding listing ' + p.id + ' (' + p.title + ').');
-        return '<tr>' +
-          '<td class="p-4"><p class="font-semibold text-white">' + esc(p.title) + '</p><p class="text-muted">' + esc(p.id) + ' • ' + (p.photos ? p.photos.length : 0) + ' photo(s)</p></td>' +
-          '<td class="p-4"><span class="text-purple-200">' + esc(p.purpose) + '</span><p class="text-white">' + esc(p.price) + '</p></td>' +
-          '<td class="p-4 text-muted">' + esc(p.location) + '</td>' +
-          '<td class="p-4"><p class="font-semibold text-amber-200">' + esc(p.ownerName) + '</p><p class="text-white">' + esc(p.ownerPhone) + (p.ownerEmail ? ' • ' + esc(p.ownerEmail) : '') + '</p></td>' +
-          '<td class="p-4 text-muted">' + esc(p.createdAt) + '</td>' +
-          '<td class="p-4 space-y-1"><a href="' + esc(waOwnerUrl) + '" target="_blank" rel="noopener" class="block text-emerald-300 hover:underline">WhatsApp Owner ↗</a><button onclick="deleteListing(\'' + esc(p.id) + '\')" class="text-rose-300 hover:underline">Delete</button></td>' +
-          '</tr>';
-      }).join('');
+      const listings=readJson(LISTINGS_KEY);
+      $('adminListingsBody').innerHTML=listings.length?listings.map(p=>{
+        const wa=buildWhatsAppUrl(p.ownerPhone,`Hello ${p.ownerName}, contacting you from The Pillars Realtors regarding property ${p.id}.`);
+        return `<tr>
+          <td class="p-4"><strong class="text-white">${esc(p.title)}</strong><p class="text-muted mt-1">${esc(p.id)} · ${p.photos?.length||0} photo(s)</p></td>
+          <td class="p-4"><span class="text-purple-200">${esc(p.purpose)}</span><p class="text-white mt-1">${esc(p.price)}</p></td>
+          <td class="p-4 text-muted">${esc(p.location)}</td>
+          <td class="p-4"><strong class="text-amber-200">${esc(p.ownerName)}</strong><p class="text-white mt-1">${esc(p.ownerPhone)}${p.ownerEmail?' · '+esc(p.ownerEmail):''}</p></td>
+          <td class="p-4 text-muted">${esc(p.createdAt)}</td>
+          <td class="p-4 space-y-2"><a href="${esc(wa)}" target="_blank" rel="noopener noreferrer" class="block text-emerald-300 hover:underline">WhatsApp owner ↗</a><button type="button" onclick="deleteListing('${esc(p.id)}')" class="text-rose-300 hover:underline">Delete</button></td>
+        </tr>`;
+      }).join(''):'<tr><td colspan="6" class="p-6 text-center text-muted">No property listings yet.</td></tr>';
     }
-
-    function downloadCsv(filename, rows) {
-      const csv = rows.map((r) => r.map((v) => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-      a.download = filename;
-      a.click();
+    function downloadCsv(filename,rows) {
+      const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+      const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+      const a=document.createElement('a'); a.href=url; a.download=filename; a.click(); URL.revokeObjectURL(url);
     }
-
     function exportLeadsCsv() {
-      const leads = readJson(LEADS_KEY);
-      downloadCsv('property_leads.csv', [['ID','Name','Phone','Email','Property Type','Budget','Location','Message','Status','Date'], ...leads.map((l) => [l.id,l.name,l.phone,l.email,l.propertyType,l.budget,l.location,l.message,l.status,l.createdAt])]);
+      const data=readJson(LEADS_KEY);
+      downloadCsv('property_leads.csv',[['ID','Name','Phone','Email','Property Type','Budget','Location','Message','Status','Date'],...data.map(l=>[l.id,l.name,l.phone,l.email,l.propertyType,l.budget,l.location,l.message,l.status,l.createdAt])]);
     }
-
     function exportListingsCsv() {
-      const listings = readJson(LISTINGS_KEY);
-      downloadCsv('property_listings_with_owners.csv', [['ID','Purpose','Category','Title','Price','Location','Owner Name','Owner Phone','Owner Email','Date'], ...listings.map((p) => [p.id,p.purpose,p.category,p.title,p.price,p.location,p.ownerName,p.ownerPhone,p.ownerEmail,p.createdAt])]);
+      const data=readJson(LISTINGS_KEY);
+      downloadCsv('property_listings.csv',[['ID','Purpose','Category','Title','Price','Location','Owner Name','Owner Phone','Owner Email','Date'],...data.map(p=>[p.id,p.purpose,p.category,p.title,p.price,p.location,p.ownerName,p.ownerPhone,p.ownerEmail,p.createdAt])]);
     }
-
     function renderAll() {
-      const leads = readJson(LEADS_KEY);
-      const listings = readJson(LISTINGS_KEY);
-      document.getElementById('kpiTotal').textContent = leads.length;
-      document.getElementById('kpiNew').textContent = leads.filter((l) => l.status === 'New').length;
-      document.getElementById('kpiContacted').textContent = leads.filter((l) => l.status === 'Contacted').length;
-      document.getElementById('kpiQualified').textContent = leads.filter((l) => l.status === 'Qualified' || l.status === 'Closed').length;
-      document.getElementById('kpiListings').textContent = listings.length;
-      renderPublicListings();
-      renderAdminLeads();
-      renderAdminListings();
+      const leads=readJson(LEADS_KEY), listings=readJson(LISTINGS_KEY);
+      $('kpiTotal').textContent=leads.length;
+      $('kpiNew').textContent=leads.filter(l=>l.status==='New').length;
+      $('kpiContacted').textContent=leads.filter(l=>l.status==='Contacted').length;
+      $('kpiQualified').textContent=leads.filter(l=>['Qualified','Closed'].includes(l.status)).length;
+      $('kpiListings').textContent=listings.length;
+      renderPublicListings(); renderAdminLeads(); renderAdminListings();
     }
-
-    bindTiltCards();
-    renderAll();
+    bindTiltCards(); renderAll();
   </script>
 </body>
 </html>
